@@ -26,6 +26,10 @@ Route::get('/cards', function () {
     ]);
 });
 
+Route::get('/cards/create', function () {
+    return view('cards.create');
+});
+
 // wild card dynamic route
 Route::get('/cards/{name}', function ($name) {
     $cards = [
