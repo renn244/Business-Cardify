@@ -6,6 +6,42 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+// normal get route
 Route::get('/cards', function () {
-    return view('cards.index');
+    $cards = [
+        [
+            'name' => 'John Doe',
+            'company' => 'Acme Corp',
+            'email' => 'john@example.com'
+        ],
+        [
+            'name' => 'Jane Smith',
+            'company' => 'Globex Inc',
+            'email' => 'jane@example.com'
+        ]
+    ];
+
+    return view('cards.index', [ 
+        'cards' => $cards
+    ]);
+});
+
+// wild card dynamic route
+Route::get('/cards/{name}', function ($name) {
+    $cards = [
+        [
+            'name' => 'John Doe',
+            'company' => 'Acme Corp',
+            'email' => 'john@example.com'
+        ],
+        [
+            'name' => 'Jane Smith',
+            'company' => 'Globex Inc',
+            'email' => 'jane@example.com'
+        ]
+    ];
+
+    return view('cards.show', [
+        'cards' => $cards, 'name' => $name
+    ]);
 });
