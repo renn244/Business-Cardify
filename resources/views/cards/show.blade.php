@@ -19,7 +19,5 @@
 </head>
 <body>
     <h2>Card Name - {{ $name }} </h2>
-
-    
 </body>
 </html>
