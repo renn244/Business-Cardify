@@ -20,7 +20,7 @@ class CardFactory extends Factory
             'name' => fake()->name(),
             'company' => fake()->company(),
             'email' => fake()->unique()->safeEmail(),
-            'phone' => fake()->randomDigit(),
+            'phone' => fake()->phoneNumber(),
             'website' => fake()->url(),
             'address' => fake()->address(),
             'logo_path' => 'logos/nintendo.png',
