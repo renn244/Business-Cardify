@@ -3,7 +3,7 @@
 
     <ul class="flex flex-wrap gap-6 px-7">
         @foreach($cards as $card)
-            <x-card href="/cards/{{ $card['id'] }}" :card="$card" />
+            <x-card href="{{ route('cards.show', $card->id) }}" :card="$card" />
         @endforeach
     </ul>
 </x-layout>

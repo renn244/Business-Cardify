@@ -8,9 +8,9 @@ Route::get('/', function () {
 });
 
 // normal get route
-Route::get('/cards', [CardController::class, 'index']);
+Route::get('/cards', [CardController::class, 'index'])->name('cards.index');
 
-Route::get('/cards/create', [CardController::class, 'create']);
+Route::get('/cards/create', [CardController::class, 'create'])->name('cards.create');
 
 // wild card dynamic route
-Route::get('/cards/{id}', [CardController::class, 'show']);
+Route::get('/cards/{id}', [CardController::class, 'show'])->name('cards.show');

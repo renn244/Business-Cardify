@@ -43,8 +43,8 @@
                         <div class="hidden sm:ml-6 sm:block">
                             <div class="flex space-x-4">
 
-                                <a href="/cards" aria-current="page" class="rounded-md bg-gray-900 px-3 py-2 text-sm font-medium text-white">All Cards</a>
-                                <a href="/cards/create" class="rounded-md px-3 py-2 text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white">Create New Card</a>
+                                <a href="{{ route('cards.index') }}" aria-current="page" class="rounded-md bg-gray-900 px-3 py-2 text-sm font-medium text-white">All Cards</a>
+                                <a href="{{ route('cards.create') }}" class="rounded-md px-3 py-2 text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white">Create New Card</a>
                             </div>
                         </div>
                     </div>

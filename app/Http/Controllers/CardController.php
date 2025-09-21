@@ -21,7 +21,7 @@ class CardController extends Controller
         // route --> /cards/${id}
         // fetch a single record & pass into show view
 
-        $card = Card::find($id);
+        $card = Card::findOrFail($id);
 
         return view('cards.show', [
             'card' => $card, 'name' => $card->name
