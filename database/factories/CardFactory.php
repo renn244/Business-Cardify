@@ -17,7 +17,14 @@ class CardFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'name' => fake()->name(),
+            'company' => fake()->company(),
+            'email' => fake()->unique()->safeEmail(),
+            'phone' => fake()->randomDigit(),
+            'website' => fake()->url(),
+            'address' => fake()->address(),
+            'logo_path' => 'logos/nintendo.png',
+            'favorite' => fake()->boolean($chanceOfGettingTrue = 20),
         ];
     }
 }
