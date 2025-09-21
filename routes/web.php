@@ -14,3 +14,5 @@ Route::get('/cards/create', [CardController::class, 'create'])->name('cards.crea
 
 // wild card dynamic route
 Route::get('/cards/{id}', [CardController::class, 'show'])->name('cards.show');
+
+Route::post('/cards', [CardController::class, 'store'])->name('cards.store');

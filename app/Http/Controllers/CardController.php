@@ -35,9 +35,23 @@ class CardController extends Controller
         return view('cards.create');
     }
 
-    public function store() {
+    public function store(Request $request) {
         // --> /cards/ (POST)
         // handle POST request to store a new card record in the table
+    
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|max:255',
+            'phone' => 'required|string|max:20',
+            'company' => 'required|string|max:255',
+            'website' => 'nullable|url|max:255',
+            'logo_path' => 'nullable|url|max:255',
+            'address' => 'nullable|string|max:500',
+        ]);
+
+        Card::create($validated);
+
+        return redirect()->route('cards.index');
     }
 
     public function edit($id) {
