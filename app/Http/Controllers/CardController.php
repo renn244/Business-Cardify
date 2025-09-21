@@ -10,7 +10,7 @@ class CardController extends Controller
     public function index() {
         // route --> /cards/
         // fetch all records & pass into the index view
-        $cards = Card::orderBy('created_at', 'desc')->get();
+        $cards = Card::orderBy('created_at', 'desc')->paginate(10);
 
         return view('cards.index', [ 
             'cards' => $cards
