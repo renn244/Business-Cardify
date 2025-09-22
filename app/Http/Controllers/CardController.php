@@ -42,7 +42,7 @@ class CardController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255',
-            'phone' => 'required|string|max:20',
+            'phone' => 'required|string|regex:/^[0-9]+$/|max:20',
             'company' => 'required|string|max:255',
             'website' => 'nullable|url|max:255',
             'logo_path' => 'nullable|url|max:255',
