@@ -51,7 +51,7 @@ class CardController extends Controller
 
         Card::create($validated);
 
-        return redirect()->route('cards.index');
+        return redirect()->route('cards.index')->with('success', 'Business card created successfully.');
     }
 
     public function edit($id) {
@@ -66,6 +66,6 @@ class CardController extends Controller
         $card = Card::findOrFail($id);
         $card->delete();
 
-        return redirect()->route('cards.index');
+        return redirect()->route('cards.index')->with('success', 'Business card deleted successfully.');
     }
 }

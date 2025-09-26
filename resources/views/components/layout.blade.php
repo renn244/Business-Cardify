@@ -18,7 +18,13 @@
     @endif
 </head>
 <body>
-    
+    @if(session('success'))
+        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative" role="alert">
+            <strong class="font-bold">Success!</strong>
+            <span class="block sm:inline">{{ session('success') }}</span>
+        </div>
+    @endif
+
     <header>
         <nav class="relative bg-gray-800">
             <div class="mx-auto max-w-8xl w-full px-2 sm:px-6 lg:px-8">
