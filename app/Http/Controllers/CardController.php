@@ -62,5 +62,10 @@ class CardController extends Controller
     public function destroy($id) {
         // route --> /cards/${id} (DELETE)
         // handle Delete request to delete a card record in the table
+
+        $card = Card::findOrFail($id);
+        $card->delete();
+
+        return redirect()->route('cards.index');
     }
 }

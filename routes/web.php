@@ -16,3 +16,5 @@ Route::get('/cards/create', [CardController::class, 'create'])->name('cards.crea
 Route::get('/cards/{id}', [CardController::class, 'show'])->name('cards.show');
 
 Route::post('/cards', [CardController::class, 'store'])->name('cards.store');
+
+Route::delete('/cards/{id}', [CardController::class, 'destroy'])->name('cards.destroy');
